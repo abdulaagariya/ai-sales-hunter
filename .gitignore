@@ -1,0 +1,32 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Node
+node_modules/
+frontend/dist/
+
+# Secrets and local config
+.env
+*.env.local
+
+# Local data (business/contact data never goes into git)
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite3
+data/backups/*
+data/imports/*
+data/uploads/
+data/.secret_key
+!data/backups/.gitkeep
+!data/imports/.gitkeep
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -1,0 +1,4 @@
+-r requirements-dev.txt
+# Browser end-to-end checks and screenshots (optional, ~40 MB + ~280 MB Chromium):
+#   .venv\Scripts\python -m playwright install chromium
+playwright==1.64.1

@@ -1,0 +1,39 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Default palette (Demo Electronics): replaced at runtime from the active client's branding. */
+:root {
+  --c-bg: 10 10 10;
+  --c-surface: 20 20 20;
+  --c-surface2: 30 30 30;
+  --c-line: 44 44 44;
+  --c-ink: 201 206 214;
+  --c-strong: 245 246 248;
+  --c-muted: 144 148 153;
+  --c-brand: 16 185 129;
+  --c-hot: 239 68 68;
+  --c-warm: 245 158 11;
+  --c-cold: 96 165 250;
+  --c-danger: 248 113 113;
+  color-scheme: dark;
+}
+
+html, body, #root { min-height: 100%; }
+body { font-feature-settings: "tnum" 1; }
+
+@layer components {
+  .card { @apply rounded-xl border border-line bg-surface shadow-card; }
+  .input {
+    @apply w-full rounded-lg border border-line bg-surface2 px-3 py-2 text-sm text-strong
+           placeholder:text-muted focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/30
+           disabled:opacity-50;
+  }
+  .label { @apply mb-1 block text-xs font-medium uppercase tracking-wide text-muted; }
+  .th { @apply whitespace-nowrap px-3 py-2 text-left text-xs font-semibold uppercase tracking-wide text-muted; }
+  .td { @apply px-3 py-2 align-top text-sm; }
+  .link { @apply text-brand hover:underline; }
+}
+
+/* Thin scrollbars on dark surfaces */
+* { scrollbar-width: thin; scrollbar-color: rgb(var(--c-line)) transparent; }
